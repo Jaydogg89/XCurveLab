@@ -6,6 +6,19 @@ Tune how your XInput controller responds on Windows x64. Make small stick moveme
 
 **[Download 0.9.1](https://github.com/Jaydogg89/XCurveLab/releases/tag/v0.9.1)** · [Release notes](RELEASE.md) · [Non-commercial license](#license)
 
+![Trigger curves in the Glacier theme with example input values](docs/screenshots/en-triggers.png)
+
+*Example input. Soft start on the left gives finer control at the start of travel. Quick on the right reaches higher output sooner.*
+
+<details>
+<summary>View stick calibration in Volt and Ember</summary>
+
+![Left stick in radial mode with sample coordinates](docs/screenshots/en-left-stick.png)
+
+![Right stick calibration in Ember](docs/screenshots/en-right-stick.png)
+
+</details>
+
 ## How it works
 
 XCurveLab reads your controller through XInput and applies your response curves and dead zones to stick and trigger movements. In game mode, it sends the adjusted input to a virtual Xbox 360 controller.
@@ -30,7 +43,9 @@ XCurveLab reads your controller through XInput and applies your response curves 
 
 ## Game mode
 
-Extract the entire portable ZIP before launching. ViGEmClient.dll is included. Close the app and run `GetClient.cmd` only if the DLL is missing. Virtual output also requires the separately installed [ViGEmBus driver](https://github.com/nefarius/ViGEmBus/releases/tag/v1.22.0). The driver project is retired.
+Extract the entire portable ZIP before launching. ViGEmClient.dll is included. Close the app and run `GetClient.cmd` only if the DLL is missing. Virtual output also requires the separately installed [ViGEmBus driver](https://github.com/nefarius/ViGEmBus/releases/tag/v1.22.0).
+
+[ViGEmClient](https://github.com/nefarius/ViGEmClient) (MIT) and [ViGEmBus](https://github.com/nefarius/ViGEmBus) (BSD-3-Clause) are archived third-party projects. Do not expect updates or security fixes. Preview works without either component. See the [retirement guidance](https://docs.nefarius.at/projects/ViGEm/End-of-Life/) and [third-party notices](THIRD_PARTY_NOTICES.txt). XCurveLab is independent of the ViGEm authors.
 
 Enable game mode, select the virtual controller in your game and keep XCurveLab open. The physical controller stays visible and may cause duplicate input. Rumble forwarding is unsupported.
 

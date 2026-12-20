@@ -11,6 +11,12 @@ Tune trigger and thumbstick response for one XInput controller. Preview the chan
 | **XCurveLab-0.9.1-source.zip** | Source code and build scripts. |
 | **SHA256SUMS.txt** | SHA-256 checksums for the three downloads above. |
 
+## Screenshots · Скриншоты
+
+![English interface with sample trigger values](https://raw.githubusercontent.com/Jaydogg89/XCurveLab/main/docs/screenshots/en-triggers.png)
+
+![Русский интерфейс с примером настройки стика](https://raw.githubusercontent.com/Jaydogg89/XCurveLab/main/docs/screenshots/ru-left-stick.png)
+
 ## Features
 
 - Edit trigger curves and switch between radial and separate X/Y stick curves.
@@ -42,6 +48,12 @@ XCurveLab считывает сигнал геймпада через XInput и 
 **XCurveLab — инструмент настройки геймпада, а не чит.** Программа не автоматизирует игровые действия, не наводит прицел, не компенсирует отдачу и не изменяет файлы или память игры.
 
 > **Используйте программу на свой страх и риск.** В некоторых играх и турнирах действуют ограничения на виртуальные геймпады и сторонние программы для обработки ввода. Перед игрой проверьте правила. Совместимость с античитом не гарантируется.
+
+## ViGEm
+
+[ViGEmClient](https://github.com/nefarius/ViGEmClient) (MIT) and [ViGEmBus](https://github.com/nefarius/ViGEmBus) (BSD-3-Clause) are archived third-party projects. Do not expect updates or security fixes. Preview works without either component. See the [retirement guidance](https://docs.nefarius.at/projects/ViGEm/End-of-Life/) and [third-party notices](https://github.com/Jaydogg89/XCurveLab/blob/main/THIRD_PARTY_NOTICES.txt). XCurveLab is independent of the ViGEm authors.
+
+Разработка [ViGEmClient](https://github.com/nefarius/ViGEmClient) (MIT) и [ViGEmBus](https://github.com/nefarius/ViGEmBus) (BSD-3-Clause) прекращена. На обновления и исправления безопасности рассчитывать не стоит. Для просмотра кривых оба компонента не нужны. См. [рекомендации разработчика](https://docs.nefarius.at/projects/ViGEm/End-of-Life/) и [лицензии компонентов](https://github.com/Jaydogg89/XCurveLab/blob/main/THIRD_PARTY_NOTICES.txt). XCurveLab — независимый проект.
 
 ## License · Лицензия
 

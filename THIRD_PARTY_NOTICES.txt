@@ -40,7 +40,10 @@ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-ViGEmClient (x64)
+ViGEmClient (x64) - offline installer and portable ZIP
+File version 1.0.0.1, extracted from vgamepad 0.1.0 (source archive).
+File metadata: Copyright (C) 2017-2020 Nefarius Software Solutions e.U.
+SHA-256: 2BF0CB1D809039573C922737D298A1653D4DBC61408060FF45A9BCFDE82E97D2
 https://github.com/nefarius/ViGEmClient/blob/master/LICENSE
 MIT License
 Copyright (c) 2018 Benjamin Höglinger-Stelzer

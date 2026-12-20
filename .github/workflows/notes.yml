@@ -1,0 +1,18 @@
+name: Update 0.9.1 release notes
+on:
+  push:
+    branches: [main]
+    paths: ['RELEASE.md']
+permissions:
+  contents: write
+jobs:
+  notes:
+    if: github.event.before == 'e7e389c3980e831153ba5d952939474b70e76ae8'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: gh release edit v0.9.1 --notes-file RELEASE.md
+        env:
+          GH_TOKEN: ${{ github.token }}

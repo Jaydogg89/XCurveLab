@@ -27,3 +27,10 @@ Profiles are stored in `%LOCALAPPDATA%\XCurveLab`. Existing profiles from the pr
 
 Для установки скачайте **XCurveLab-Setup-0.9.1.exe**. Для запуска без установки распакуйте **portable.zip** целиком. Запускайте EXE из распакованной папки. GetClient.cmd нужен только для восстановления DLL. Выберите «Русский» на боковой панели и найдите геймпад. Для просмотра кривых драйвер не нужен. Для игрового режима требуется ViGEmBus.
 
+## License · Лицензия
+
+Use and modify XCurveLab free of charge for non-commercial purposes only. Private edits may remain private. Shared modifications require public source under the same license. Commercial use and monetization are prohibited.
+
+XCurveLab можно бесплатно использовать и изменять в некоммерческих целях. Личные правки можно оставить у себя. При распространении изменённой версии необходимо открыть её исходники под той же лицензией. Коммерческое использование и монетизация запрещены.
+
+[Full license · Полные условия](https://github.com/Jaydogg89/XCurveLab/blob/v0.9.1/LICENSE) · [Инструкция на русском](https://github.com/Jaydogg89/XCurveLab/blob/main/README.ru.md)

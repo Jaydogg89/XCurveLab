@@ -1,18 +1,17 @@
 # XCurveLab
 
-Customize XInput controller response curves on Windows x64.
+**English** · [Русский](README.ru.md)
 
-**Version 0.9.1** · English and Russian interface
+Tune how your XInput controller responds on Windows x64. Make small stick movements more precise, reduce drift near the center or reach full throttle with less trigger travel. Compare the physical input and the adjusted output live before you launch a game.
 
-[Download XCurveLab 0.9.1 for Windows x64](https://github.com/Jaydogg89/XCurveLab/releases/tag/v0.9.1) · [Release notes](RELEASE.md)
+**[Download 0.9.1](https://github.com/Jaydogg89/XCurveLab/releases/tag/v0.9.1)** · [Release notes](RELEASE.md) · [Non-commercial license](#license)
 
-## Build and run
+## Get started
 
-1. Run `build.cmd` on Windows x64 with the .NET Framework 4.x compiler installed.
-2. Open `XCurveLab.exe` and select your controller with **Find**.
-3. Move a stick or press a trigger. Orange shows the input and turquoise shows the output.
-
-Run `XCurveLab.exe test` from a terminal to run the built-in checks.
+1. Run the **installer** or extract the entire **portable ZIP**. Keep `ViGEmClient.dll` beside `XCurveLab.exe`.
+2. Connect your controller, launch XCurveLab and click **Find**. Select English or Russian in the sidebar.
+3. Move a stick or press a trigger. Orange shows the physical input and turquoise shows the adjusted output. Preview works without a driver.
+4. Adjust the curve, then click **Save**. To use the result in a game, follow [Game mode](#game-mode).
 
 ## Tune the response
 
@@ -29,10 +28,24 @@ Enable game mode, select the virtual controller in your game and keep XCurveLab 
 
 Settings remain in `%LOCALAPPDATA%\XCurveLab`. See [README.txt](README.txt) for details.
 
-## Offline installer
+## Build from source
 
-Run `powershell -File .\build.ps1 -Fetch -Installer -Test` to fetch dependencies, build the installer and run the checks. With dependencies available locally, omit `-Fetch`. The installer is written to `build\XCurveLab-Setup-0.9.1.exe`.
+On Windows x64 with .NET Framework 4.8, run `build.cmd` to compile the app. Run `XCurveLab.exe test` for the built-in checks.
 
-See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.txt).
+To build the offline installer and run both test suites, use PowerShell in the project directory.
 
+```powershell
+.\build.ps1 -Fetch -Installer -Test
+```
 
+Omit `-Fetch` if the dependencies are already available locally. The installer is written to `build\XCurveLab-Setup-0.9.1.exe`.
+
+## License
+
+**You may use, study, build and modify XCurveLab free of charge for non-commercial purposes.** Private changes can stay private.
+
+- You may share copies for free. Keep the license, attribution and third-party notices intact.
+- If you distribute a modified version, publish its complete corresponding source under the same license. Use a distinct name and icon, credit XCurveLab and mark the build as unofficial. Document what changed and when.
+- Commercial use and monetization are prohibited, including sales, paid bundles, advertising and donation requests tied to the software.
+
+See the full [XCurveLab Non-Commercial License 1.0](LICENSE). [Third-party components](THIRD_PARTY_NOTICES.txt) retain their own licenses.

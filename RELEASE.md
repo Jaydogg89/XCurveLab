@@ -17,15 +17,31 @@ Tune trigger and thumbstick response for one XInput controller. Preview the chan
 - Adjust dead zones, recenter sticks and smooth transitions between curve points.
 - Choose English or Russian and switch between Glacier, Volt and Ember themes.
 
+## How it works
+
+XCurveLab reads your controller through XInput and applies your response curves and dead zones to stick and trigger movements. In game mode, it sends the adjusted input to a virtual Xbox 360 controller.
+
+**XCurveLab is a controller configuration tool, not a cheat.** It does not automate gameplay, aim for you, compensate for recoil or modify game files or memory.
+
+> **Use at your own risk.** Some games and tournaments restrict virtual controllers or third-party input tools. Check the rules before playing. Anti-cheat compatibility is not guaranteed.
+
 ## Before playing
 
-Preview works without a virtual controller. Game mode requires ViGEmBus, a retired driver. The physical controller remains visible and some games may register input twice. Rumble forwarding is unsupported. Check your game's rules on virtual controllers before playing online.
+Preview works without a virtual controller. Game mode requires ViGEmBus, a retired driver. The physical controller remains visible and some games may register input twice. Rumble forwarding is unsupported.
 
 Profiles are stored in `%LOCALAPPDATA%\XCurveLab`. Existing profiles from the previous app folder are not imported automatically.
 
 ## Быстрый старт
 
 Для установки скачайте **XCurveLab-Setup-0.9.1.exe**. Для запуска без установки распакуйте **portable.zip** целиком. Запускайте EXE из распакованной папки. GetClient.cmd нужен только для восстановления DLL. Выберите «Русский» на боковой панели и найдите геймпад. Для просмотра кривых драйвер не нужен. Для игрового режима требуется ViGEmBus.
+
+## Как это работает
+
+XCurveLab считывает сигнал геймпада через XInput и применяет настроенные кривые отклика и мёртвые зоны к движениям стиков и нажатиям триггеров. В игровом режиме программа передаёт обработанный сигнал виртуальному геймпаду Xbox 360.
+
+**XCurveLab — инструмент настройки геймпада, а не чит.** Программа не автоматизирует игровые действия, не наводит прицел, не компенсирует отдачу и не изменяет файлы или память игры.
+
+> **Используйте программу на свой страх и риск.** В некоторых играх и турнирах действуют ограничения на виртуальные геймпады и сторонние программы для обработки ввода. Перед игрой проверьте правила. Совместимость с античитом не гарантируется.
 
 ## License · Лицензия
 

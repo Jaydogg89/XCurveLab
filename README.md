@@ -6,6 +6,14 @@ Tune how your XInput controller responds on Windows x64. Make small stick moveme
 
 **[Download 0.9.1](https://github.com/Jaydogg89/XCurveLab/releases/tag/v0.9.1)** · [Release notes](RELEASE.md) · [Non-commercial license](#license)
 
+## How it works
+
+XCurveLab reads your controller through XInput and applies your response curves and dead zones to stick and trigger movements. In game mode, it sends the adjusted input to a virtual Xbox 360 controller.
+
+**XCurveLab is a controller configuration tool, not a cheat.** It does not automate gameplay, aim for you, compensate for recoil or modify game files or memory.
+
+> **Use at your own risk.** Some games and tournaments restrict virtual controllers or third-party input tools. Check the rules before playing. Anti-cheat compatibility is not guaranteed.
+
 ## Get started
 
 1. Run the **installer** or extract the entire **portable ZIP**. Keep `ViGEmClient.dll` beside `XCurveLab.exe`.

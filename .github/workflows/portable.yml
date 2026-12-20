@@ -1,0 +1,34 @@
+name: Repair portable package
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/portable.yml']
+permissions:
+  contents: write
+jobs:
+  package:
+    if: github.event.before == 'c42c3faafbaf7adad54bbe37693b969644a26690'
+    runs-on: windows-2022
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Add recovery script to the verified release
+        run: |
+          $zip = 'XCurveLab-0.9.1-portable.zip'
+          gh release download v0.9.1 -p $zip -p SHA256SUMS.txt
+          if ($LASTEXITCODE) { throw 'Download failed' }
+          if ((Get-FileHash $zip).Hash -ne '37AA6650E3B446DF9A9F2DAD0A7D34080BF8F892828A06DC1E5A94384C253DE4') { throw 'Unexpected archive' }
+          Compress-Archive -Update -Path GetClient.cmd,START-HERE.txt -DestinationPath $zip
+          Expand-Archive $zip check
+          foreach ($file in 'GetClient.cmd','START-HERE.txt','XCurveLab.exe','ViGEmClient.dll','LICENSE','README.txt','THIRD_PARTY_NOTICES.txt') {
+            if (!(Test-Path "check/$file")) { throw $file }
+          }
+          if ((Get-FileHash check/ViGEmClient.dll).Hash -ne '2BF0CB1D809039573C922737D298A1653D4DBC61408060FF45A9BCFDE82E97D2') { throw 'Wrong client' }
+          $lines = Get-Content SHA256SUMS.txt | Where-Object { !$_.EndsWith($zip) }
+          @($lines; (Get-FileHash $zip).Hash.ToLowerInvariant() + '  ' + $zip) | Set-Content SHA256SUMS.txt -Encoding ascii
+          gh release upload v0.9.1 $zip SHA256SUMS.txt --clobber
+          if ($LASTEXITCODE) { throw 'Upload failed' }
+          gh release edit v0.9.1 --notes-file RELEASE.md

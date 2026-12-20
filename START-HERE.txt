@@ -1,0 +1,11 @@
+﻿XCurveLab 0.9.1 | Windows x64
+
+1. Right-click the ZIP and choose Extract All. Do not run the EXE inside the ZIP.
+2. Keep ViGEmClient.dll next to XCurveLab.exe. GetClient.cmd is only for restoring a missing DLL. Close XCurveLab before using it.
+3. Game mode requires ViGEmBus. If absent, use the Setup package and accept the driver prompt.
+4. Connect the physical XInput controller. Click Find, check live input and enable game mode. Select the virtual controller in the game.
+
+1. Нажмите правой кнопкой на ZIP и выберите «Извлечь всё». Запускайте EXE из распакованной папки.
+2. Оставьте ViGEmClient.dll рядом с XCurveLab.exe. GetClient.cmd нужен только для восстановления отсутствующей DLL. Перед восстановлением закройте XCurveLab.
+3. Игровому режиму нужен драйвер ViGEmBus. Если его нет, запустите установщик XCurveLab и подтвердите установку драйвера.
+4. Подключите геймпад XInput, нажмите «Найти», проверьте отклик и включите игровой режим. В игре выберите виртуальный геймпад.

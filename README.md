@@ -23,7 +23,7 @@ Run `XCurveLab.exe test` from a terminal to run the built-in checks.
 
 ## Game mode
 
-Run `GetClient.cmd` to download the x64 client library. Virtual output also requires the separately installed [ViGEmBus driver](https://github.com/nefarius/ViGEmBus/releases/tag/v1.22.0). The driver project is retired.
+Extract the entire portable ZIP before launching. ViGEmClient.dll is included. Close the app and run `GetClient.cmd` only if the DLL is missing. Virtual output also requires the separately installed [ViGEmBus driver](https://github.com/nefarius/ViGEmBus/releases/tag/v1.22.0). The driver project is retired.
 
 Enable game mode, select the virtual controller in your game and keep XCurveLab open. The physical controller stays visible and may cause duplicate input. Rumble forwarding is unsupported.
 
@@ -34,4 +34,5 @@ Settings remain in `%LOCALAPPDATA%\XCurveLab`. See [README.txt](README.txt) for 
 Run `powershell -File .\build.ps1 -Fetch -Installer -Test` to fetch dependencies, build the installer and run the checks. With dependencies available locally, omit `-Fetch`. The installer is written to `build\XCurveLab-Setup-0.9.1.exe`.
 
 See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.txt).
+
 

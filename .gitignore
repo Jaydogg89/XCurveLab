@@ -1,0 +1,9 @@
+*.exe
+*.dll
+*.pdb
+*.zip
+.vs/
+bin/
+obj/
+/build/
+/dependencies/

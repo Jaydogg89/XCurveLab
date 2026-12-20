@@ -1,0 +1,75 @@
+XCurveLab Non-Commercial License 1.0
+
+Copyright (c) 2026 XCurveLab contributors
+
+1. Scope
+
+"Software" means the original XCurveLab code, installer code, documentation and
+artwork offered under this license, including the relevant parts of modified
+versions. "You" means an individual or entity exercising these permissions.
+Each contributor grants rights only to the extent they hold them. Third-party
+components remain governed by their own terms. See THIRD_PARTY_NOTICES.txt.
+This license does not limit uses allowed independently by applicable law.
+
+2. Permission
+
+Subject to every condition below, you receive a worldwide, royalty-free,
+non-exclusive permission to use, study, copy, modify, build, and share the
+Software, in source or binary form, for non-commercial purposes only.
+You may publish free forks and contribute changes. Private changes need
+not be published. This grant applies to all recipients on the same terms.
+
+3. Free distribution and no monetization
+
+You may not exercise the licensed rights for commercial advantage or
+monetary compensation. Both original and modified copies must be provided
+free of charge. You may not sell, rent, paywall, sublicense for a fee,
+or otherwise monetize the Software or access to it. This includes:
+
+- charging for downloads, copies, keys, subscriptions, updates, access to
+  source, features, paid editions, or services based on the Software;
+- bundling it with a paid product or conditioning access on a purchase;
+- earning money through ads, affiliate links, sponsorships, tips or donation
+  requests tied to the Software, a fork, or its distribution;
+- integrating the Software into a commercial product or paid online service.
+
+Using a free public code host is allowed when you receive no consideration
+for that distribution. These restrictions apply even if you change the
+name, artwork, packaging or code.
+
+4. Conditions for sharing
+
+Keep this license in full, all copyright, attribution and third-party
+notices, and any applicable disclaimers with every copy. Identify XCurveLab
+as the upstream project. Provide this same license for your modifications
+to the Software and impose no further restrictions on the licensed rights.
+
+For each modified version you share, make its complete corresponding
+source publicly available at no charge under this license. Include the
+preferred form for editing, your changes, build and installation scripts,
+and instructions for obtaining separately licensed dependencies. Supply
+the source alongside the release or give a direct public source link with
+the release. Keep it available for as long as you distribute the version.
+Clearly state what changed, when, and that the build is unofficial.
+
+5. Identity and third parties
+
+You may identify the upstream project and reproduce its notices. Do not
+present a fork as an official release or imply endorsement. No trademark
+rights are granted. Use a distinct name and icon for a distributed fork.
+You may distribute unmodified official packages with their original branding.
+
+6. Termination
+
+The permissions terminate automatically if you violate these terms.
+Stop exercising them unless the relevant rights holders reinstate them.
+Compliant downstream recipients retain their permissions.
+
+7. No warranty
+
+TO THE MAXIMUM EXTENT PERMITTED BY LAW THE SOFTWARE IS PROVIDED "AS IS",
+WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. TO THE MAXIMUM EXTENT
+PERMITTED BY LAW NO CONTRIBUTOR OR RIGHTS HOLDER SHALL BE LIABLE FOR DAMAGES
+OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE, WHETHER IN CONTRACT,
+TORT OR OTHERWISE.

@@ -1,0 +1,4 @@
+@echo off
+cd /d "%~dp0"
+powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $meta=Invoke-RestMethod https://pypi.org/pypi/vgamepad/0.1.0/json; $pkg=$meta.urls | Where-Object packagetype -eq 'sdist' | Select-Object -First 1; $tmp=New-Item -Type Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid())); $file=Join-Path $tmp.FullName 'vgamepad.tar.gz'; Invoke-WebRequest -UseBasicParsing $pkg.url -OutFile $file; if((Get-FileHash $file).Hash -ne $pkg.digests.sha256){throw 'Checksum mismatch'}; $entry=tar.exe -tf $file | Where-Object {$_ -match '^vgamepad-0[.]1[.]0/vgamepad/win/vigem/client/x64/ViGEmClient[.]dll$'}; if(!$entry){throw 'DLL missing'}; tar.exe -xf $file -C $tmp.FullName $entry; Copy-Item (Join-Path $tmp.FullName $entry) -Destination .\ViGEmClient.dll; Write-Host 'Client ready. Restart XCurveLab.'"
+pause

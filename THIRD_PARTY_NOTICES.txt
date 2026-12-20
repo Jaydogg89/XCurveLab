@@ -1,8 +1,16 @@
-Third-party notices for XCurveLab 0.9.1
+Third-party notices for XCurveLab 0.9.2
 
 The XCurveLab Non-Commercial License does not replace the licenses below.
 The source repository excludes third-party binaries. The offline installer
 contains the original ViGEmBus setup and the x64 ViGEmClient library.
+
+HidHide 1.5.230 (optional, installed separately, not redistributed)
+Nefarius Software Solutions e.U.
+MIT License
+Copyright (c) 2020 Eric Korff de Gidts
+Copyright (c) 2021-2023 Benjamin Höglinger-Stelzer
+https://github.com/nefarius/HidHide
+https://github.com/nefarius/HidHide/blob/v1.5.230.0/LICENSE
 
 ViGEmBus 1.22.0
 https://github.com/nefarius/ViGEmBus/releases/tag/v1.22.0

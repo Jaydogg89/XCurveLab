@@ -1,4 +1,4 @@
-﻿// SPDX-License-Identifier: LicenseRef-XCurveLab-NonCommercial-1.0
+// SPDX-License-Identifier: LicenseRef-XCurveLab-NonCommercial-1.0
 // Copyright (c) 2026 XCurveLab contributors. See LICENSE.
 using System;
 using System.IO;
@@ -12,7 +12,7 @@ using System.Drawing;
 using System.Runtime.InteropServices;
 
 [assembly: AssemblyTitle("XCurveLab Offline Setup")]
-[assembly: AssemblyVersion("0.9.1.0")]
+[assembly: AssemblyVersion("0.9.2.0")]
 class Setup
 {
     static bool ru = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ru";

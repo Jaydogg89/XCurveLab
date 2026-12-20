@@ -1,4 +1,4 @@
-﻿param([switch]$Installer, [switch]$Fetch, [switch]$Test)
+param([switch]$Installer, [switch]$Fetch, [switch]$Test)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 Set-Location -LiteralPath $PSScriptRoot
@@ -15,11 +15,17 @@ function Test-Program($Path, $Argument) {
 }
 $null = New-Item -Type Directory -Force -Path build
 $compilerOptions = @('/nologo','/target:winexe','/platform:x64','/optimize+','/win32icon:Crossfade.ico')
-& $csc @compilerOptions /out:build\XCurveLab.exe XCurveLab.cs
+& $csc @compilerOptions /out:build\XCurveLab.exe XCurveLab.cs HidHide.cs
 if ($LASTEXITCODE -ne 0) { throw 'XCurveLab build failed' }
 Copy-Item LICENSE build\LICENSE.txt -Force
 Copy-Item THIRD_PARTY_NOTICES.txt,README.txt build -Force
-if ($Test) { Test-Program build\XCurveLab.exe test }
+if ($Test) {
+    Test-Program build\XCurveLab.exe test
+    & $csc /nologo /platform:x64 /out:build\HideTests.exe HidHide.cs tests\HideTests.cs
+    if ($LASTEXITCODE -ne 0) { throw 'HidHide tests failed to build' }
+    & .\build\HideTests.exe
+    if ($LASTEXITCODE -ne 0) { throw 'HidHide tests failed' }
+}
 if ($Fetch) {
     $null = New-Item -Type Directory -Force -Path dependencies
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -45,10 +51,10 @@ if ($Installer -or $Fetch) {
         '/resource:README.txt,README.txt',
         '/resource:LICENSE,LICENSE.txt',
         '/resource:THIRD_PARTY_NOTICES.txt,THIRD_PARTY_NOTICES.txt')
-    & $csc @compilerOptions @resources /out:build\XCurveLab-Setup-0.9.1.exe build\Setup.generated.cs
+    & $csc @compilerOptions @resources /out:build\XCurveLab-Setup-0.9.2.exe build\Setup.generated.cs
     if ($LASTEXITCODE -ne 0) { throw 'Setup build failed' }
     if ($Test) {
-        Test-Program build\XCurveLab-Setup-0.9.1.exe --test
+        Test-Program build\XCurveLab-Setup-0.9.2.exe --test
         foreach ($name in 'XCurveLab.exe','README.txt','LICENSE.txt','THIRD_PARTY_NOTICES.txt') {
             Assert-FileHash "build\verification\$name" (Get-FileHash "build\$name").Hash
         }

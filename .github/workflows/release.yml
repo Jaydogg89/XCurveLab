@@ -1,25 +1,23 @@
 name: Publish XCurveLab
 on:
   push:
-    branches: [main]
-    paths: ['.github/workflows/release.yml']
+    tags: ['v0.9.2']
 permissions:
   contents: write
 jobs:
   release:
-    if: github.event.before == '0c16eb4c460f6634731cbb9cdad4124ed8570324'
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: refs/tags/v0.9.1
+          ref: refs/tags/v0.9.2
           persist-credentials: false
       - name: Build and test application and offline installer
         run: ./build.ps1 -Fetch -Installer -Test
       - name: Package Windows binaries and source
         run: |
-          Compress-Archive -Path build/XCurveLab.exe,dependencies/ViGEmClient.dll,GetClient.cmd,START-HERE.txt,README.txt,LICENSE,THIRD_PARTY_NOTICES.txt -DestinationPath build/XCurveLab-0.9.1-portable.zip
-          git archive --format=zip --output=build/XCurveLab-0.9.1-source.zip HEAD
+          Compress-Archive -Path build/XCurveLab.exe,dependencies/ViGEmClient.dll,GetClient.cmd,START-HERE.txt,README.txt,LICENSE,THIRD_PARTY_NOTICES.txt -DestinationPath build/XCurveLab-0.9.2-portable.zip
+          git archive --format=zip --output=build/XCurveLab-0.9.2-source.zip HEAD
           if ($LASTEXITCODE) { throw 'Source archive failed' }
           Get-ChildItem build/XCurveLab-*.exe,build/*.zip | ForEach-Object {
             (Get-FileHash $_.FullName).Hash.ToLowerInvariant() + '  ' + $_.Name
@@ -28,6 +26,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.9.1 --verify-tag --title "XCurveLab 0.9.1" --notes-file RELEASE.md build/XCurveLab-Setup-0.9.1.exe build/XCurveLab-0.9.1-portable.zip build/XCurveLab-0.9.1-source.zip build/SHA256SUMS.txt
+          gh release create v0.9.2 --verify-tag --title "XCurveLab 0.9.2" --notes-file RELEASE.md build/XCurveLab-Setup-0.9.2.exe build/XCurveLab-0.9.2-portable.zip build/XCurveLab-0.9.2-source.zip build/SHA256SUMS.txt
 
 

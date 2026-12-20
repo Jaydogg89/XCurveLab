@@ -9,7 +9,7 @@ using System.Linq;
 
 [assembly: System.Reflection.AssemblyTitle("XCurveLab")]
 [assembly: System.Reflection.AssemblyProduct("XCurveLab")]
-[assembly: System.Reflection.AssemblyVersion("0.9.1.0")]
+[assembly: System.Reflection.AssemblyVersion("0.9.2.0")]
 
 [StructLayout(LayoutKind.Sequential)]
 struct Pad {public ushort buttons;public byte lt,rt;public short x,y,u,v;}
@@ -223,7 +223,7 @@ class WindowBar:Panel{
  close.Click+=delegate{f.Close();};minimize.Click+=delegate{f.WindowState=FormWindowState.Minimized;};
  MouseDown+=delegate(object sender,MouseEventArgs e){if(e.Button==MouseButtons.Left){ReleaseCapture();var pt=Cursor.Position;SendMessage(f.Handle,0xA1,(IntPtr)2,(IntPtr)((pt.Y<<16)|(pt.X&65535)));}};}
  protected override void OnPaint(PaintEventArgs e){base.OnPaint(e);
- TextRenderer.DrawText(e.Graphics,"XCurveLab   /   0.9.1",Theme.small,new Rectangle(19,0,220,33),Theme.muted,TextFormatFlags.Left|TextFormatFlags.VerticalCenter);
+ TextRenderer.DrawText(e.Graphics,"XCurveLab   /   0.9.2",Theme.small,new Rectangle(19,0,220,33),Theme.muted,TextFormatFlags.Left|TextFormatFlags.VerticalCenter);
  using(var p=new Pen(Theme.grid))e.Graphics.DrawLine(p,0,33,Width,33);}
 }
 static class Lang{
@@ -564,7 +564,7 @@ class App:Form{
  Btn(Lang.Get(16),x+267,434,119,delegate{c.ResetCurve(55,80,94);c.Build();});}
  bool Save(){try{Directory.CreateDirectory(Path.GetDirectoryName(file));File.WriteAllLines(stickFile,sticks.Select(z=>z.Export()));File.WriteAllLines(file,curves.Select(c=>String.Join(",",new[]{c.dead,c.full}.Concat(c.Pack()))));return true;}catch(Exception ex){MessageBox.Show(ex.Message);return false;}}
  public App(bool test=false){
- Text="XCurveLab 0.9.1";Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);Font=new Font("Bahnschrift",10);BackColor=Theme.bg;ForeColor=Color.White;ClientSize=new Size(1110,706);FormBorderStyle=FormBorderStyle.None;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
+ Text="XCurveLab 0.9.2";Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);Font=new Font("Bahnschrift",10);BackColor=Theme.bg;ForeColor=Color.White;ClientSize=new Size(1110,706);FormBorderStyle=FormBorderStyle.None;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
  DoubleBuffered=true;
  rail=Put(new Panel(),"",0,0,210,672);rail.BackColor=Theme.rail;
  title=Put(new Label(),"",232,16,382,43);title.Font=new Font("Bahnschrift",20,FontStyle.Bold);
@@ -578,6 +578,16 @@ class App:Form{
  Btn(Lang.Get(36),21,154,168,delegate{if(active||wanted)return;for(int n=0;n<4;n++){State probe;if(XInputGetState(n,out probe)==0){source.SelectedIndex=n;return;}}MessageBox.Show(Lang.Get(37));});var saved=new System.Windows.Forms.Timer{Interval=1500};Button saveButton=null;saveButton=Btn(Lang.Get(38),721,21,116,delegate{if(Save()){saveButton.Text=Lang.ru?"Сохранено":"Saved";saved.Stop();saved.Start();}});saved.Tick+=delegate{saved.Stop();saveButton.Text=Lang.Get(38);};play=Btn(Lang.Get(39),849,21,238,delegate{if(!wanted&&values<0)return;wanted=!wanted;source.Enabled=!wanted&&!active;});
  status=Put(new Label(),Lang.Get(40),235,61,478,28);
  try{string src=new[]{file,file.Replace("06.txt","05.txt"),file.Replace("06.txt","04.txt"),file.Replace("06.txt","03.txt")}.FirstOrDefault(File.Exists)??Path.Combine(Path.GetDirectoryName(file),"curves.txt");if(File.Exists(src)){var lines=File.ReadAllLines(src);for(int i=0;i<2;i++){int[] p=lines[i].Split(',').Select(int.Parse).ToArray();if(p[0]>=0&&p[0]<p[1]&&p[1]<=100){Curve c=curves[i];c.dead=p[0];c.full=p[1];c.Restore(p.Skip(2).ToArray());c.Build();}}}}catch{MessageBox.Show(Lang.Get(41));}
+ bool installed;
+ using(var service=Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Services\HidHide"))installed=service!=null;
+ var hide=Put(new CheckBox(),"HidHide",21,422,174,30);
+ hide.Checked=hideRequested=installed;
+ hide.CheckedChanged+=delegate{hideRequested=hide.Checked;};
+ var restore=Btn("Restore",21,458,168,delegate{
+    if(wanted||active)return;
+    try{HideSession.Local().Recover();MessageBox.Show(Lang.ru?"Нет незавершённых изменений XCurveLab.":"No pending XCurveLab changes.","HidHide");}
+    catch(Exception e){MessageBox.Show(e.Message,"HidHide");}
+ });
  var prior=Controls.Cast<Control>().ToArray();PanelFor(0);PanelFor(1);var triggers=Controls.Cast<Control>().Except(prior).ToArray();
 
  
@@ -601,29 +611,68 @@ class App:Form{
  choice.Click+=delegate{Lang.Change(this,choice.command=="RU",!test);Captions();rail.Invalidate(true);};}
  play.Height=42;foreach(var b in Controls.OfType<KeyButton>())b.Height=42;ShowTab(0);Theme.Style(this);Stepper.Wrap(this);foreach(Control top in Controls)top.Top+=34;Controls.Add(new WindowBar(this));((KeyButton)play).kind=2;status.Font=Theme.small;status.ForeColor=Theme.muted;play.Enabled=false;
  int lastHz=-1,lastMode=-1;bool lastLang=!Lang.ru,lastWanted=false;var timer=new System.Windows.Forms.Timer{Interval=33};timer.Tick+=delegate{
+ hide.Enabled=installed&&!wanted&&!active;
+ restore.Enabled=!wanted&&!active;
+ hide.Text=installed?(Lang.ru?"Скрыть (HidHide)":"Hide pad (HidHide)"):(Lang.ru?"Нет HidHide":"HidHide missing");
+ restore.Text=Lang.ru?"Вернуть доступ":"Restore";
  int v=values;foreach(var z in sticks)z.Tick(v>=0);for(int i=0;i<2;i++){Curve c=curves[i];int r=v<0?0:(v>>(8*i))&255;if(c.raw!=r){c.raw=r;c.Invalidate();}}
- int state=v<0?0:active?2:1;int rate=hz;if(state!=lastMode||lastHz!=rate||lastLang!=Lang.ru||lastWanted!=wanted){lastMode=state;lastHz=rate;lastLang=Lang.ru;lastWanted=wanted;status.ForeColor=v<0?Theme.amber:active?Theme.mint:Color.WhiteSmoke;status.Text=v<0?Lang.Get(46):(active?Lang.Get(47):Lang.Get(48))+"    •    "+hz+Lang.Get(49);
+ int state=v<0?0:active?2:1;int rate=hz;if(state!=lastMode||lastHz!=rate||lastLang!=Lang.ru||lastWanted!=wanted){lastMode=state;lastHz=rate;lastLang=Lang.ru;lastWanted=wanted;status.ForeColor=v<0?Theme.amber:active?Theme.mint:Color.WhiteSmoke;status.Text=v<0?Lang.Get(46):(active?Lang.Get(47):Lang.Get(48))+"    •    "+hz+Lang.Get(49)+(guarded?"  •  HidHide":"");
  play.Enabled=wanted||v>=0;((KeyButton)play).selected=wanted;play.Text=wanted?Lang.Get(50):Lang.Get(39);play.Invalidate();}
  if(source.Enabled!=( !wanted&&!active))source.Enabled=!wanted&&!active;string msg=Interlocked.Exchange(ref error,null);if(msg!=null)MessageBox.Show(msg,"XCurveLab");};timer.Start();
  reader=new Thread(Read){IsBackground=true,Priority=ThreadPriority.AboveNormal};reader.Start();
- FormClosing+=delegate{timer.Stop();Theme.Finish();themeTips.Dispose();saved.Dispose();quit=true;reader.Join(1500);if(!test)Save();};}
+ FormClosing+=delegate{timer.Stop();Theme.Finish();themeTips.Dispose();saved.Dispose();quit=true;reader.Join(6000);if(!test)Save();};}
+ volatile bool hideRequested,guarded;
+ string[] DetectPad(){
+    State probe;
+    if(Enumerable.Range(0,4).Count(n=>XInputGetState(n,out probe)==0)==1){
+        var ids=GameDevices.Physical();
+        if(ids.Length>0){
+            if(!GameDevices.HasFilter(ids[0]))throw new IOException(Lang.ru?
+                "HidHide ещё не подключён. Переподключите USB-геймпад или перезагрузите Windows.":
+                "HidHide is not attached yet. Reconnect the USB controller or restart Windows.");
+            return ids;
+        }
+    }
+    throw new IOException(Lang.ru?"HidHide: нужен один USB-геймпад XInput. Для обычного режима снимите флажок.":"HidHide requires one USB XInput controller. Uncheck it for normal mode.");
+ }
+ void ReleaseGame(ref Bridge bridge,ref HideGuard guard){
+    try{if(guard!=null)guard.Dispose();}
+    catch(Exception e){error=e.Message;}
+    finally{guard=null;guarded=false;if(bridge!=null)bridge.Dispose();bridge=null;active=false;}
+ }
  void Read(){
+ HideGuard guard=null;
  timeBeginPeriod(1);Bridge b=null;Stopwatch sw=Stopwatch.StartNew();int count=0;State old=new State();bool sent=false;
  try{while(!quit){
  State s;bool ok=XInputGetState(slot,out s)==0;
  if(!ok){values=-1;wanted=false;hz=count=0;sw.Restart();}
- if(!wanted&&b!=null){b.Dispose();b=null;active=false;}
+ if(!wanted&&b!=null)ReleaseGame(ref b,ref guard);
  if(!ok){Thread.Sleep(100);continue;}
  values=s.pad.lt|(s.pad.rt<<8);count++;if(sw.ElapsedMilliseconds>=1000){hz=(int)(count*1000L/sw.ElapsedMilliseconds);sw.Restart();count=0;}
  sticks[0].Process(ref s.pad.x,ref s.pad.y);sticks[1].Process(ref s.pad.u,ref s.pad.v);
  if(wanted)try{
- if(b==null){b=new Bridge();b.Open();active=true;sent=false;}
+ string[] ids=null;
+ if(b==null){
+    if(hideRequested)ids=DetectPad();
+    b=new Bridge();b.Open();sent=false;
+ }
+ if(guard!=null && guard.Failed){
+    HideSession.Local().Recover();
+    throw new IOException("HidHide: "+(Lang.ru?"процесс восстановления остановлен":"watchdog stopped"));
+ }
  s.pad.lt=curves[0].map[s.pad.lt];s.pad.rt=curves[1].map[s.pad.rt];
  if(!sent||s.packet!=old.packet||s.pad.lt!=old.pad.lt||s.pad.rt!=old.pad.rt||s.pad.x!=old.pad.x||s.pad.y!=old.pad.y||s.pad.u!=old.pad.u||s.pad.v!=old.pad.v){b.Send(s.pad);old=s;sent=true;}
- }catch(Exception ex){wanted=false;error=ex.Message;}
+ if(ids!=null && wanted && !quit){
+    guard=new HideGuard(ids);
+    if(XInputGetState(slot,out s)!=0)throw new IOException("HidHide: XInput disconnected");
+    guarded=true;
+ }
+ active=true;
+ }catch(Exception ex){wanted=false;error=ex.Message;ReleaseGame(ref b,ref guard);}
  Thread.Sleep(1);
- }}finally{if(b!=null)b.Dispose();timeEndPeriod(1);}}
+ }}finally{ReleaseGame(ref b,ref guard);timeEndPeriod(1);}}
  [STAThread]static int Main(string[] args){
+ if(args.Length==4 && args[0]=="--hide-guard")return HideGuard.Watch(args,HideSession.Local());
  Application.EnableVisualStyles();
  if(args.Length>0&&args[0]=="test"){
  Curve c=new Curve(Color.White);for(int i=0;i<256;i++)if(c.map[i]!=i)return 1;
@@ -631,6 +680,7 @@ class App:Form{
  for(int i=1;i<256;i++)if(c.map[i]<c.map[i-1])return 2;
  if(c.map[25]!=0||c.map[204]!=255||Marshal.SizeOf(typeof(Pad))!=12)return 3;
  for(int j=1;j<12;j++){c.ResetCurve(25,50,75);c.points[j]+=12;c.dead=0;c.full=100;c.Build();int h=(int)Math.Round(j*255.0/12);if(c.map[h]<=h||!Curve.Decode(c.points.Skip(1).Take(11).ToArray()).SequenceEqual(c.points))return 4;}Curve.TestSmooth();Curve.TestXY();Curve.TestEdit();Stick.Test();using(App a=new App(true)){a.StartPosition=FormStartPosition.Manual;a.Location=new Point(-5000,-5000);a.ShowInTaskbar=false;a.Show();Toggle.TestMotion(a);Theme.TestMotion(a);var step=a.pages[0].Controls.OfType<Stepper>().First();var num=step.Controls.OfType<Panel>().First().Controls.OfType<NumericUpDown>().First();var initial=num.Value;if(num.Maximum>num.Minimum){string dir=initial<num.Maximum?"+":"-";step.Controls.OfType<ActionTile>().First(b=>b.command==dir).PerformClick();if(Math.Abs(num.Value-initial)!=1)return 7;step.Controls.OfType<ActionTile>().First(b=>b.command!=dir).PerformClick();if(num.Value!=initial)return 8;}using(Bitmap img=new Bitmap(a.Width,a.Height)){for(int i=0;i<3;i++){a.rail.Controls.OfType<Swatch>().First(d=>d.number==i).PerformClick();Theme.Finish();if(Theme.index!=i||a.BackColor!=Theme.bg||a.curves[0].BackColor!=Theme.card)return 5;a.ShowTab(i);a.rail.Controls.OfType<ActionTile>().First(b=>b.command==(i%2==1?"RU":"EN")).PerformClick();if(Lang.ru!=(i%2==1))return 6;a.DrawToBitmap(img,new Rectangle(0,0,a.Width,a.Height));}}a.quit=true;a.reader.Join(1500);}return 0;}
+ try{HideSession.Local().Recover();}catch(Exception e){MessageBox.Show("HidHide: "+e.Message,"XCurveLab");}
  Application.Run(new App());return 0;}
 }
 

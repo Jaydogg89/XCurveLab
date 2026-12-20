@@ -1,4 +1,4 @@
-XCurveLab 0.9.1   |   Windows x64   |   XInput
+XCurveLab 0.9.2   |   Windows x64   |   XInput
 
 Close XCurveLab before replacing XCurveLab.exe. Keep your existing ViGEmClient.dll.
 Select English or Русский in the sidebar. English is the initial default.
@@ -33,7 +33,18 @@ vgamepad 0.1.0 archive on PyPI. It does not install the ViGEmBus driver.
 The driver is required for virtual output. The project is retired.
 https://github.com/nefarius/ViGEmBus/releases/tag/v1.22.0
 Enable game mode and select the virtual controller in the game.
-The physical controller remains visible and may cause duplicate input.
+Optional HidHide support (0.9.2)
+HidHide by Nefarius Software Solutions e.U. prevents duplicate input and helps
+games use the adjusted signal. Restart any game opened before game mode.
+Install HidHide separately from https://github.com/nefarius/HidHide/releases/latest
+Reconnect the USB controller after installation. Restart Windows if requested.
+With one USB XInput controller, leave Hide pad (HidHide) checked and enable
+game mode before starting the game. The virtual controller may be player 2.
+Without HidHide or with the box unchecked, both devices can be visible.
+Hiding applies system-wide except to allowed applications. Avoid changing
+HidHide settings during play. Disconnect restores the previous visibility.
+A helper restores changes on a crash. If both processes stop, launch
+XCurveLab again or use Restore. Keep the profile folder until recovery.
 Keep XCurveLab open. Disconnect before changing device modes.
 Rumble forwarding is unsupported. Polls/s is not a latency measurement.
 

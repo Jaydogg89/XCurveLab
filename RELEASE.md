@@ -1,14 +1,22 @@
-# XCurveLab 0.9.1 · Windows x64
+# XCurveLab 0.9.2 · Windows x64
 
 Tune trigger and thumbstick response for one XInput controller. Preview the changes live or send them to a virtual controller in game mode.
+
+## New in 0.9.2 · Новое в 0.9.2
+
+[HidHide](https://github.com/nefarius/HidHide/releases/latest) by Nefarius Software Solutions e.U. is optional and installed separately. Reconnect your single USB XInput pad after installation. With hiding enabled, XCurveLab hides the physical pad during game mode and restores visibility on disconnect or after a crash. **Start the game after enabling game mode.** Restart an already running game to use the virtual pad and tune curves live.
+
+[HidHide](https://github.com/nefarius/HidHide/releases/latest) от Nefarius Software Solutions e.U. устанавливается отдельно. После установки переподключите USB-геймпад XInput. Поддерживается один геймпад. С флажком «Скрыть (HidHide)» игра получает только обработанный сигнал. При отключении режима или сбое видимость восстанавливается. **Включите игровой режим до запуска игры.** Если игра уже открыта, перезапустите её. После этого кривые можно менять на лету.
+
+[HidHide MIT license · Лицензия HidHide](https://github.com/nefarius/HidHide/blob/v1.5.230.0/LICENSE) — Eric Korff de Gidts, Benjamin Höglinger-Stelzer (nefarius).
 
 ## Downloads
 
 | File | What to do |
 | --- | --- |
-| **XCurveLab-Setup-0.9.1.exe** | Recommended. Run the offline installer. It includes the client library and offers the optional ViGEmBus driver. |
-| **XCurveLab-0.9.1-portable.zip** | Extract the entire archive and run XCurveLab.exe. Keep ViGEmClient.dll beside it. GetClient.cmd restores a missing DLL. |
-| **XCurveLab-0.9.1-source.zip** | Source code and build scripts. |
+| **XCurveLab-Setup-0.9.2.exe** | Recommended. Run the offline installer. It includes the client library and offers the optional ViGEmBus driver. |
+| **XCurveLab-0.9.2-portable.zip** | Extract the entire archive and run XCurveLab.exe. Keep ViGEmClient.dll beside it. GetClient.cmd restores a missing DLL. |
+| **XCurveLab-0.9.2-source.zip** | Source code and build scripts. |
 | **SHA256SUMS.txt** | SHA-256 checksums for the three downloads above. |
 
 ## Screenshots · Скриншоты
@@ -33,13 +41,13 @@ XCurveLab reads your controller through XInput and applies your response curves 
 
 ## Before playing
 
-Preview works without a virtual controller. Game mode requires ViGEmBus, a retired driver. The physical controller remains visible and some games may register input twice. Rumble forwarding is unsupported.
+Preview works without a virtual controller. Game mode requires ViGEmBus, a retired driver. Without HidHide the physical controller remains visible and some games may register input twice. Rumble forwarding is unsupported.
 
 Profiles are stored in `%LOCALAPPDATA%\XCurveLab`. Existing profiles from the previous app folder are not imported automatically.
 
 ## Быстрый старт
 
-Для установки скачайте **XCurveLab-Setup-0.9.1.exe**. Для запуска без установки распакуйте **portable.zip** целиком. Запускайте EXE из распакованной папки. GetClient.cmd нужен только для восстановления DLL. Выберите «Русский» на боковой панели и найдите геймпад. Для просмотра кривых драйвер не нужен. Для игрового режима требуется ViGEmBus.
+Для установки скачайте **XCurveLab-Setup-0.9.2.exe**. Для запуска без установки распакуйте **portable.zip** целиком. Запускайте EXE из распакованной папки. GetClient.cmd нужен только для восстановления DLL. Выберите «Русский» на боковой панели и найдите геймпад. Для просмотра кривых драйвер не нужен. Для игрового режима требуется ViGEmBus.
 
 ## Как это работает
 
@@ -61,4 +69,4 @@ Use and modify XCurveLab free of charge for non-commercial purposes only. Privat
 
 XCurveLab можно бесплатно использовать и изменять в некоммерческих целях. Личные правки можно оставить у себя. При распространении изменённой версии необходимо открыть её исходники под той же лицензией. Коммерческое использование и монетизация запрещены.
 
-[Full license · Полные условия](https://github.com/Jaydogg89/XCurveLab/blob/v0.9.1/LICENSE) · [Инструкция на русском](https://github.com/Jaydogg89/XCurveLab/blob/main/README.ru.md)
+[Full license · Полные условия](https://github.com/Jaydogg89/XCurveLab/blob/v0.9.2/LICENSE) · [Инструкция на русском](https://github.com/Jaydogg89/XCurveLab/blob/main/README.ru.md)

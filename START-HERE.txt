@@ -1,11 +1,14 @@
-﻿XCurveLab 0.9.1 | Windows x64
+XCurveLab 0.9.2 | Windows x64
 
 1. Right-click the ZIP and choose Extract All. Do not run the EXE inside the ZIP.
 2. Keep ViGEmClient.dll next to XCurveLab.exe. GetClient.cmd is only for restoring a missing DLL. Close XCurveLab before using it.
 3. Game mode requires ViGEmBus. If absent, use the Setup package and accept the driver prompt.
 4. Connect the physical XInput controller. Click Find, check live input and enable game mode. Select the virtual controller in the game.
+5. Optional HidHide (separate install): https://github.com/nefarius/HidHide/releases/latest
+Reconnect one USB controller after installation. Check Hide pad and enable game mode before launching the game. Restart XCurveLab for recovery if both processes were terminated.
 
 1. Нажмите правой кнопкой на ZIP и выберите «Извлечь всё». Запускайте EXE из распакованной папки.
 2. Оставьте ViGEmClient.dll рядом с XCurveLab.exe. GetClient.cmd нужен только для восстановления отсутствующей DLL. Перед восстановлением закройте XCurveLab.
 3. Игровому режиму нужен драйвер ViGEmBus. Если его нет, запустите установщик XCurveLab и подтвердите установку драйвера.
 4. Подключите геймпад XInput, нажмите «Найти», проверьте отклик и включите игровой режим. В игре выберите виртуальный геймпад.
+5. Для скрытия физического геймпада отдельно установите HidHide по ссылке выше. Переподключите один USB-геймпад. Оставьте галочку «Скрыть (HidHide)» и включите режим до запуска игры. Если оба процесса завершились аварийно, откройте XCurveLab снова для восстановления.

@@ -4,6 +4,8 @@ Customize XInput controller response curves on Windows x64.
 
 **Version 0.9.1** · English and Russian interface
 
+[Download XCurveLab 0.9.1 for Windows x64](https://github.com/Jaydogg89/XCurveLab/releases/tag/v0.9.1) · [Release notes](RELEASE.md)
+
 ## Build and run
 
 1. Run `build.cmd` on Windows x64 with the .NET Framework 4.x compiler installed.
@@ -32,3 +34,4 @@ Settings remain in `%LOCALAPPDATA%\XCurveLab`. See [README.txt](README.txt) for 
 Run `powershell -File .\build.ps1 -Fetch -Installer -Test` to fetch dependencies, build the installer and run the checks. With dependencies available locally, omit `-Fetch`. The installer is written to `build\XCurveLab-Setup-0.9.1.exe`.
 
 See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.txt).
+

@@ -1,0 +1,28 @@
+# XCurveLab 0.9.1 · Windows x64
+
+Tune trigger and thumbstick response for one XInput controller. Preview the changes live or send them to a virtual controller in game mode.
+
+## Downloads
+
+| File | What to do |
+| --- | --- |
+| **XCurveLab-Setup-0.9.1.exe** | Recommended. Run the offline installer. It includes the client library and offers the optional ViGEmBus driver. |
+| **XCurveLab-0.9.1-portable.zip** | Extract the entire archive and run XCurveLab.exe. Keep ViGEmClient.dll beside it. |
+| **XCurveLab-0.9.1-source.zip** | Source code and build scripts. |
+| **SHA256SUMS.txt** | SHA-256 checksums for the three downloads above. |
+
+## Features
+
+- Edit trigger curves and switch between radial and separate X/Y stick curves.
+- Adjust dead zones, recenter sticks and smooth transitions between curve points.
+- Choose English or Russian and switch between Glacier, Volt and Ember themes.
+
+## Before playing
+
+Preview works without a virtual controller. Game mode requires ViGEmBus, a retired driver. The physical controller remains visible and some games may register input twice. Rumble forwarding is unsupported. Check your game's rules on virtual controllers before playing online.
+
+Profiles are stored in `%LOCALAPPDATA%\XCurveLab`. Existing profiles from the previous app folder are not imported automatically.
+
+## Быстрый старт
+
+Для установки скачайте **XCurveLab-Setup-0.9.1.exe**. Для запуска без установки распакуйте **portable.zip** целиком. Выберите «Русский» на боковой панели и найдите геймпад. Для просмотра кривых драйвер не нужен. Для игрового режима требуется ViGEmBus.

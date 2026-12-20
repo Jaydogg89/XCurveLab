@@ -1,0 +1,28 @@
+name: Publish XCurveLab
+on:
+  push:
+    tags: ['v0.9.1']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and test application and offline installer
+        run: ./build.ps1 -Fetch -Installer -Test
+      - name: Package Windows binaries and source
+        run: |
+          Compress-Archive -Path build/XCurveLab.exe,dependencies/ViGEmClient.dll,README.txt,LICENSE,THIRD_PARTY_NOTICES.txt -DestinationPath build/XCurveLab-0.9.1-portable.zip
+          git archive --format=zip --output=build/XCurveLab-0.9.1-source.zip HEAD
+          if ($LASTEXITCODE) { throw 'Source archive failed' }
+          Get-ChildItem build/XCurveLab-*.exe,build/*.zip | ForEach-Object {
+            (Get-FileHash $_.FullName).Hash.ToLowerInvariant() + '  ' + $_.Name
+          } | Set-Content build/SHA256SUMS.txt -Encoding ascii
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.9.1 --verify-tag --title "XCurveLab 0.9.1" --notes-file RELEASE.md build/XCurveLab-Setup-0.9.1.exe build/XCurveLab-0.9.1-portable.zip build/XCurveLab-0.9.1-source.zip build/SHA256SUMS.txt
